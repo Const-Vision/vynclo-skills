@@ -48,6 +48,21 @@ $API = "$ENDERECO/api/v1"
 curl.exe -s -H "Authorization: Bearer $CHAVE" "$API/ia/eu"
 ```
 
+### Enviar JSON
+
+Títulos e textos em português têm acento, e `curl -d '{...}'` na linha de comando estraga os acentos no Windows (a API
+responde `REQUISICAO_INVALIDA`). Sempre:
+
+1. grave o corpo num arquivo `.json` em UTF-8 (com a ferramenta de escrever arquivo do assistente, não com `echo`);
+2. envie o arquivo e apague-o depois.
+
+```bash
+curl -s -X PUT -H "Authorization: Bearer $CHAVE" -H "Content-Type: application/json; charset=utf-8" \
+  --data-binary @rascunho.json "$API/conhecimento/artigos/$ID/rascunho"
+```
+
+No PowerShell, o mesmo com `curl.exe` e `--data-binary "@rascunho.json"`.
+
 As rotas, os corpos e os erros estão em [referencia.md](referencia.md).
 
 ### Configurar pela primeira vez
@@ -65,8 +80,9 @@ Quando o usuário colar o texto de setup do Vynclo:
    Diga "Conectado como {nome}". Em erro 401, explique conforme o código (veja a referência) e pare.
 2. **Entender o pedido.** Assunto, para quem (equipe ou clientes), qual tela ou função, e o material: prints, texto,
    arquivos do projeto aberto. Pergunte só o que faltar.
-3. **Evitar duplicado.** `GET /conhecimento/busca?q=` com 2 ou 3 termos do assunto. Se houver artigo parecido,
-   ofereça atualizar esse em vez de criar outro.
+3. **Evitar duplicado.** `GET /conhecimento/artigos?q=` com 2 ou 3 termos do assunto. A listagem traz publicados e
+   rascunhos (a `busca` só acha publicados). Se houver artigo parecido, ofereça atualizar esse em vez de criar outro;
+   se for um rascunho, diga de quem é (`autor`).
 4. **Encaixar.** `GET /conhecimento/categorias` (categorias têm `paiId` nulo; trilhas têm `paiId` da categoria).
    - Categoria e trilha que servem: use.
    - A categoria serve, mas nenhuma trilha: ofereça criar a trilha (quem escreve pode) ou deixar sem trilha.
@@ -105,4 +121,5 @@ Quando o usuário colar o texto de setup do Vynclo:
 - Um print logo depois do passo que ele mostra. Legenda curta.
 - Para clientes: sem termos internos, nomes de sistemas ou de pessoas da equipe.
 - Tags, serviços e relacionados: só escolha entre os que existem (`GET /conhecimento/opcoes`). Não crie.
-- Quem vê, central e widget: o artigo herda da categoria. Não mude, a não ser que o usuário peça.
+- Quem vê, central e widget: o artigo herda da categoria. Não mude, a não ser que o usuário peça. `naCentral: true` e
+  `noWidget: true` num artigo de categoria só da equipe estão certos: veja "Onde o artigo aparece" na referência.
