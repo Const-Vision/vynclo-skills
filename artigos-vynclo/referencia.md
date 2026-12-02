@@ -121,7 +121,10 @@ Resposta de erro: `{ "status", "detail", "codigo" }`. Diga ao usuário, em uma f
 | `CHAVE_REVOGADA` | A chave foi revogada. Gere outra em Base de conhecimento › Escrever com IA. |
 | `CHAVE_SEM_EFEITO` | O acesso desta pessoa ao Vynclo não está ativo. |
 | `CHAVE_SEM_ACESSO` | A chave só acessa a base de conhecimento. |
-| `ACESSO_NEGADO` (403) | Isso precisa de uma permissão que você não tem na base (ex.: criar categoria é com quem configura a base). |
-| `CONFLITO_DE_VERSAO` (409) | Alguém mexeu no artigo pela tela. Leia de novo (`GET /conhecimento/artigos/{id}`), mostre a diferença e pergunte. |
-| `MUITAS_TENTATIVAS` (429) | Muitos pedidos seguidos. Espere um minuto e tente de novo. |
-| `VALIDACAO` | Corrija o campo indicado (título até 160 caracteres, resumo até 400). |
+| `BASE_SEM_PERMISSAO` (403) | Isso precisa de uma permissão que você não tem na base (ex.: criar categoria é com quem configura a base; publicar é com quem publica). |
+| `ARTIGO_VERSAO_DESATUALIZADA` (409) | Alguém mexeu no artigo pela tela. Leia de novo (`GET /conhecimento/artigos/{id}`), mostre a diferença e pergunte. |
+| `MUITAS_TENTATIVAS` (429) | Muitos pedidos seguidos (ou muitas chaves erradas da mesma rede). Espere um minuto e tente de novo. |
+| `VALIDACAO` (400) | Corrija o campo indicado (título até 160 caracteres, resumo até 400, conteúdo até 1 milhão de caracteres). |
+| `CATEGORIA_COM_ARTIGOS` (422) | Não dá para apagar: a categoria ou trilha ainda tem artigo. |
+| `ARTIGO_IMAGEM_INVALIDA`, `TIPO_DE_ARQUIVO_BLOQUEADO` (422) | Esse arquivo não pode ser enviado. Use PNG, JPG ou WEBP para prints. |
+| 404 | O artigo ou a categoria não existe ou você não vê. Busque de novo. |
