@@ -44,7 +44,12 @@ Para clientes: `quemVe` `CLIENTES` ou `PUBLICO`, `naCentral: true`; `noWidget: t
 `pi-file`, `pi-users`, `pi-user`, `pi-shield`, `pi-key`, `pi-desktop`, `pi-mobile`, `pi-globe`, `pi-envelope`,
 `pi-comments`, `pi-chart-bar`, `pi-box`, `pi-calendar`.
 
-Trilha (quem escreve pode): `{ "paiId": "<id da categoria>", "nome": "Bancos" }`
+Trilha (quem escreve pode). Mande todos os campos, mesmo os que a trilha não usa:
+
+```json
+{ "paiId": "<id da categoria>", "nome": "Bancos", "descricao": null, "icone": null, "quemVe": null,
+  "restricoes": [], "naCentral": false, "noWidget": false }
+```
 
 `DELETE /conhecimento/categorias/{id}` → recusa com `CATEGORIA_COM_ARTIGOS` se tiver artigo ou trilha.
 
@@ -60,6 +65,16 @@ Trilha (quem escreve pode): `{ "paiId": "<id da categoria>", "nome": "Bancos" }`
 ```
 
 `GET /conhecimento/artigos/{id}` → o mesmo formato. Use sempre a `versao` mais recente nas próximas chamadas.
+
+`PATCH /conhecimento/artigos/{id}` troca a configuração inteira (categoria, trilha, quem vê, tags, relacionados). Leia o
+artigo antes e mande todos os campos, mudando só o necessário:
+
+```json
+{ "versao", "categoriaId", "trilhaId", "posicao": null, "quemVeProprio", "restricoes", "naCentral", "noWidget",
+  "naSugestao", "avaliacaoLigada", "tags": ["<id>"], "servicos": ["<id>"], "relacionados": ["<id>"] }
+```
+
+Em `tags`, `servicos` e `relacionados` vão só os ids (o artigo lido traz objetos `{id, nome}`).
 
 ## Prints
 
